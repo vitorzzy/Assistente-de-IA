@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assistente</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/homepage.css') }}"
+    />
+  </head>
+  <body>
+    <!-- data-state: "empty" (tela inicial) ou "chat" (conversa em andamento) -->
+    <div class="app" id="app" data-state="empty">
+      <header class="topbar col">
+        <div class="brand">
+          <span class="orb orb-sm" aria-hidden="true"></span>
+          Assistente
+        </div>
+        <button type="button" class="ghost-btn" id="new-chat" hidden>
+          Nova conversa
+        </button>
+      </header>
+
+      <main class="stage" id="stage">
+        <div class="col">
+          <!-- Tela inicial -->
+          <section class="hero" id="hero">
+            <span class="orb orb-lg" aria-hidden="true"></span>
+            <h1 id="greeting">Bem-vindo. Faça uma pergunta.</h1>
+          </section>
+
+          <!-- Conversa: perguntas e respostas empilhadas -->
+          <section
+            class="messages"
+            id="ai-box"
+            aria-live="polite"
+            aria-label="Conversa"
+          ></section>
+        </div>
+      </main>
+
+      <footer class="composer-wrap col">
+        <form id="ai-form" class="composer" autocomplete="off">
+          <textarea
+            id="prompt-box"
+            rows="1"
+            placeholder="Pergunte aqui..."
+            aria-label="Sua mensagem"
+          ></textarea>
+          <button
+            type="submit"
+            id="send-btn"
+            aria-label="Enviar mensagem"
+            disabled
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 19V5" />
+              <path d="m5 12 7-7 7 7" />
+            </svg>
+          </button>
+        </form>
+        <p class="hint">Enter envia. Shift + Enter quebra a linha.</p>
+      </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/ai.js') }}"></script>
+  </body>
+</html>
